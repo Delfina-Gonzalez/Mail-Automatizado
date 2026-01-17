@@ -1,0 +1,3 @@
+pandas      
+openpyxl   
+sqlalchemy  # Si te conectas a una base de datos SQL, o la libería específica que uses para la conexión

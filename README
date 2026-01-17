@@ -1,0 +1,38 @@
+# 🎂 Birthday Pipeline 
+
+Este script automatiza el envío de recordatorios de cumpleaños a los jefes de equipo para la instancia xxxx.
+
+## 🚀 Funcionalidades
+- **Doble Origen de Datos:** Puede conectar a una base de datos SQL o leer un archivo Excel (`.xlsx`) desde la carpeta `/data`.
+- **Consolidación de Envíos:** Envía un único correo por jefe, listando a todos sus colaboradores que cumplen años ese día.
+- **Automatización Horaria:** El script se mantiene activo y dispara las notificaciones automáticamente a las **08:00 AM**.
+- **Control de Auditoría:** Genera un archivo `.csv` diario en `/data` con el registro de los envios realizados.
+
+## 🛠️ Requisitos
+1. Tener instalado **Python 3.x**.
+2. Clonar repositorio ejecutá git clone https://github.com/Delfina-Gonzalez/Mail-Automatizado en tu terminal.
+3. Instalar dependencias:
+   ```bash
+   pip install -r requirements.txt
+
+Configurar las credenciales de correo (SMTP) en el archivo pipeline.py.
+Importante: Usar "Contraseña de Aplicación" si utilizas Gmail.
+
+📂 Estructura del Proyecto
+pipeline.py: Script principal.
+
+data/: Carpeta donde se debe colocar el reporte Excel y donde se guardarán los logs de control.
+
+⚙️ Configuración SQL
+Para usar la conexión directa, se debe configurar la variable conexion en el script. Si se mantiene como None, el sistema buscará automáticamente el archivo local en la carpeta /data.
+
+📝 Registro de Control
+Cada ejecución exitosa genera un archivo con el formato: control_envios_YYYY-MM-DD.csv.
+
+---
+### Instrucciones para la puesta en marcha:
+1. Crea una carpeta llamada `data` en el mismo lugar donde esté tu `pipeline.py`(si no existe)
+2. Pon tu archivo Excel de empleados dentro de esa carpeta.
+3. Abre una terminal y ejecuta el script:
+   ```bash
+   python pipeline.py
